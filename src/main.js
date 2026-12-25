@@ -43,14 +43,15 @@ function showToast(msg) {
   }, 2800);
 }
 
-// 3. Lagu Latar Muara — langsung ke reff
+// 3. Lagu Latar Muara — mulai dari reff & ulang dari detik 32
 const bgMusic = document.getElementById('bg-music') || new Audio('/lagu/Muara.mp3');
-bgMusic.loop = true;
+bgMusic.loop = false; // HARUS false agar event 'ended' terpanggil
 bgMusic.preload = 'auto';
 bgMusic.volume = 0.7;
 
 const REF_START_SECONDS = 32;
 let hasSeekedToRef = false;
+let isMuted = true;
 
 function seekToRefOnce() {
   if (hasSeekedToRef) return;
@@ -76,7 +77,21 @@ function seekToRefOnce() {
 }
 seekToRefOnce();
 
-let isMuted = true;
+// Saat lagu habis → ulang langsung dari detik 32
+bgMusic.addEventListener('ended', () => {
+  try {
+    bgMusic.currentTime = Math.min(
+      REF_START_SECONDS,
+      Math.max(0, (bgMusic.duration || REF_START_SECONDS + 1) - 1)
+    );
+  } catch {
+    bgMusic.currentTime = REF_START_SECONDS;
+  }
+  if (!isMuted) {
+    bgMusic.play().catch(() => {});
+  }
+});
+
 const audioBtn = document.getElementById('audio-toggle-btn');
 
 function updateAudioUI() {
