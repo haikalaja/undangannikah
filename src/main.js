@@ -521,15 +521,7 @@ const defaultWishes = [
     message:
       'MasyaAllah selamat menempuh hidup baru ye',
     createdAt: '2 jam lalu',
-  },
-  {
-    name: 'Mama',
-    attendance: 'Hadir',
-    guests: 1,
-    message:
-      'Barakallahu lakuma wa baraka alaikuma! Semoga sakinah mawaddah warahmah.',
-    createdAt: '5 jam lalu',
-  },
+
 ];
 
 let wishes = defaultWishes;
