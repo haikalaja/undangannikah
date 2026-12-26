@@ -515,28 +515,20 @@ galleryModal?.addEventListener('click', (e) => {
 const STORAGE_KEY = 'syifa_fahira_ami_rsvp_v1';
 const defaultWishes = [
   {
-    name: 'Nadia Putri & Keluarga',
+    name: 'Haikal Ikhwan',
     attendance: 'Hadir',
     guests: 2,
     message:
-      'MasyaAllah selamat menempuh hidup baru Syifa Fahira & Amikhoirinazri Siregar! InsyaAllah kami merapat ke Jl. Mangaan Pasar 2 Mabar.',
+      'MasyaAllah selamat menempuh hidup baru ye',
     createdAt: '2 jam lalu',
   },
   {
-    name: 'Bang Fajar (Mabar)',
+    name: 'Mama',
     attendance: 'Hadir',
     guests: 1,
     message:
       'Barakallahu lakuma wa baraka alaikuma! Semoga sakinah mawaddah warahmah.',
     createdAt: '5 jam lalu',
-  },
-  {
-    name: 'Rina & Sahabat Kampus',
-    attendance: 'InsyaAllah Hadir',
-    guests: 3,
-    message:
-      'Suka banget latar bunga tulip & lili-nya lembut, lancar sampai 17 Januari 2027 ya Syifa Wedding!',
-    createdAt: '1 hari lalu',
   },
 ];
 
@@ -670,4 +662,4 @@ faqItems.forEach((item) => {
       item.classList.remove('border-emerald-200/70', 'bg-white/95');
     }
   });
-});
+}); 

@@ -199,12 +199,8 @@
               class="group relative inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 overflow-hidden rounded-full border border-pink-200/80 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 px-6 py-2.5 text-sm font-bold tracking-wide text-white shadow-[0_10px_24px_-6px_rgba(244,114,182,0.55)] transition-all duration-200 active:scale-[0.97] sm:min-h-[46px] sm:rounded-2xl sm:py-2.5 sm:hover:-translate-y-0.5 lg:min-h-[48px] lg:text-base"
             >
               <span aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out sm:group-hover:translate-x-full"></span>
-              <svg aria-hidden="true" class="relative z-10 h-4 w-4 transition-transform duration-300 sm:group-hover:-translate-y-0.5 sm:group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
               <span class="relative z-10">Buka Undangan</span>
-              <span aria-hidden="true" class="relative z-10 transition-transform duration-300 sm:group-hover:translate-x-1">&rarr;</span>
+           
             </button>
           </div>
         </div>
@@ -598,6 +594,107 @@
         </div>
       </section>
 
+      <!-- 4. Amplop Digital / Wedding Gift + QR Drive -->
+<section id="amplop-digital" class="px-4 py-10 sm:px-6 sm:py-14">
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center">
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-900">
+        Amplop Digital &amp; Wedding Gift
+      </span>
+      <h2 class="font-display mt-2 text-3xl font-bold text-emerald-950 sm:text-5xl">
+        Tanda Kasih &amp; Doa Restu
+      </h2>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-emerald-900/75 sm:text-base">
+        Kehadiran dan doa restu Anda adalah hadiah terindah. Bagi keluarga dan sahabat yang ingin
+        menyampaikan tanda kasih secara digital, dapat melalui rekening atau QRIS di bawah ini.
+      </p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+
+      <!-- SeaBank Card -->
+      <div data-reveal class="flex flex-col justify-between rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50/90 to-white/95 p-6 shadow-md sm:p-8">
+        <div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/70">Transfer Bank</p>
+              <h3 class="text-lg font-bold text-emerald-950">SeaBank Indonesia</h3>
+            </div>
+            <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-emerald-700 shadow-sm">Aktif</span>
+          </div>
+
+          <div class="mt-6 rounded-2xl bg-gradient-to-br from-emerald-800 via-teal-700 to-emerald-950 p-5 text-white shadow-lg">
+            <div class="flex items-center justify-between text-xs uppercase tracking-widest text-emerald-100/80">
+              <span>SeaBank Indonesia</span>
+            </div>
+            <p class="mt-5 text-[11px] uppercase tracking-widest text-emerald-200/80">Nomor Rekening</p>
+            <p id="seabank-number" class="mt-1 text-2xl font-bold tabular-nums tracking-[0.12em] sm:text-3xl">901150990030</p>
+            <div class="mt-5 flex items-center justify-between border-t border-white/15 pt-3 text-xs">
+              <span class="text-emerald-100/80">Atas Nama</span>
+              <span class="font-semibold text-white">Syifa Fahira</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="copy-seabank-btn"
+          type="button"
+          class="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-emerald-700 active:scale-[0.99]"
+        >
+          Salin Nomor SeaBank
+        </button>
+      </div>
+
+      <!-- QRIS Card (dinamis digenerate di JS) -->
+      <div data-reveal class="flex flex-col justify-between rounded-3xl border border-pink-200 bg-gradient-to-b from-pink-50/90 to-white/95 p-6 shadow-md sm:p-8">
+        <div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-emerald-950">QRIS Syifa Fahira</h3>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col items-center rounded-2xl border border-pink-200 bg-white p-5 text-center shadow-inner">
+            <div class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-950">
+              <span flex>QRIS NASIONAL</span>
+            </div>
+            <button
+              id="qris-preview-btn"
+              type="button"
+              class="overflow-hidden rounded-2xl border-2 border-emerald-100 bg-white p-2 shadow-sm transition hover:border-pink-300"
+              aria-label="Perbesar QRIS"
+            >
+              <img
+                id="qris-img"
+                alt="QRIS SeaBank Syifa Wedding 901150990030"
+                class="h-44 w-44 object-contain sm:h-48 sm:w-48"
+              />
+            </button>
+            <p class="mt-2.5 text-xs font-medium text-emerald-900/75">
+              Mendukung seluruh e-Wallet &amp; Mobile Banking Indonesia
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <button
+            id="qris-zoom-btn"
+            type="button"
+            class="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl border border-pink-200 bg-white px-4 py-2.5 text-xs font-semibold text-rose-900 transition hover:bg-pink-50 sm:text-sm"
+          >
+             Perbesar QRIS
+          </button>
+          <button
+            id="qris-download-btn"
+            type="button"
+            class="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-pink-400 px-4 py-2.5 text-xs font-semibold text-white shadow transition hover:bg-pink-600 sm:text-sm"
+          >
+             Unduh QRIS
+          </button>
+        </div>
+      </div>
+    </div>
+  
       <!-- 5. RSVP & Ucapan Doa -->
       <section id="rsvp" class="px-4 py-10 sm:px-6 sm:py-14">
         <div class="mx-auto max-w-5xl">
@@ -786,35 +883,34 @@
                Kontak &amp; Informasi
             </span>
             <h2 class="font-display mt-2 text-3xl font-bold text-emerald-950 sm:text-5xl">
-              Hubungi Keluarga &amp; Panitia
+              Hubungi Keluarga 
             </h2>
             <p class="mx-auto mt-2 max-w-xl text-sm text-emerald-900/75 sm:text-base">
               Jika memerlukan petunjuk arah menuju Jalan Mangaan Pasar 2 Mabar Gang Lapangan Bola atau informasi acara, silakan hubungi kontak berikut.
             </p>
           </div>
-
-          <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div class="rounded-3xl border border-pink-200 bg-gradient-to-b from-pink-50/90 to-white/95 p-5 shadow-sm sm:p-6">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/75">Keluarga Mempelai Wanita</p>
+          <div class="mt-8 flex flex-col gap-4 md:flex-row md:justify-center md:gap-8">
+            <div class="w-full rounded-3xl border border-pink-200 bg-gradient-to-b from-pink-50/90 to-white/95 p-5 shadow-sm sm:p-6 md:max-w-sm">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/75">Mempelai Wanita</p>
               <h3 class="font-display mt-1 text-2xl font-bold text-emerald-950">Syifa Fahira</h3>
               <p class="mt-1 text-sm font-semibold tabular-nums text-emerald-900">0887-0866-2146</p>
               <div class="mt-4 flex gap-2">
                 <a href="https://wa.me/6288708662146" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"> WhatsApp</a>
-                <button type="button" data-copy-phone="0812-6500-2027" class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-50"></button>
               </div>
             </div>
-
-            <div class="rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50/90 to-white/95 p-5 shadow-sm sm:p-6">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/75">Keluarga Mempelai Pria</p>
-              <h3 class="font-display mt-1 text-2xl font-bold text-emerald-950">Ami khoirinazri</h3>
+          
+            <div class="w-full rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50/90 to-white/95 p-5 shadow-sm sm:p-6 md:max-w-sm">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800/75">Mempelai Pria</p>
+              <h3 class="font-display mt-1 text-2xl font-bold text-emerald-950">Ami Khoirinazri</h3>
               <p class="mt-1 text-sm font-semibold tabular-nums text-emerald-900">0821-2538-3149</p>
               <div class="mt-4 flex gap-2">
                 <a href="https://wa.me/6282125383149" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"> WhatsApp</a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+          
+
+
 
       <!-- 8. Animasi Pertemuan 3D Chibi Laki-Laki Mendekati Perempuan di Paling Bawah (Mobile-First) -->
       <footer id="perjalanan-chibi" class="relative z-10 h-[185vh] px-3 pb-6 pt-6 sm:h-[205vh] sm:px-6">
@@ -822,9 +918,6 @@
           <div class="overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/95 via-white to-pink-50/95 p-4 shadow-xl sm:rounded-[2rem] sm:p-7">
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-900">
-                   Penutup Interaktif 3D Chibi
-                </div>
                 <h2 class="font-display mt-1.5 text-xl font-bold text-emerald-950 sm:text-3xl">
                   Menuju Pelaminan <span class="text-pink-500">Syifa &amp; Amikhoirinazri</span>
                 </h2>
@@ -997,15 +1090,15 @@
         >
           ✕
         </button>
-        <p class="font-script text-3xl text-pink-500">Syifa Wedding</p>
-        <p class="text-xs font-bold uppercase tracking-wider text-emerald-900">QRIS • SeaBank 901150990030</p>
+        <p class="font-script text-3xl text-pink-500">Syifa Fahira</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-900">QRIS</p>
         <img id="qris-modal-img" alt="QRIS Syifa Wedding" class="mx-auto my-4 h-64 w-64 rounded-2xl border border-emerald-100 object-contain p-2" />
         <button
           id="qris-modal-download"
           type="button"
-          class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-pink-500 px-4 py-2.5 text-sm font-semibold text-white"
+          class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-pink-400 px-4 py-2.5 text-sm font-semibold text-white"
         >
-          ⬇ Simpan Gambar QRIS
+           Simpan Gambar QRIS
         </button>
       </div>
     </div>
