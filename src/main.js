@@ -521,7 +521,7 @@ const defaultWishes = [
     message:
       'MasyaAllah selamat menempuh hidup baru ye',
     createdAt: '2 jam lalu',
-
+  },
 ];
 
 let wishes = defaultWishes;
